@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "miku_mod",
+  "version": "${version}",
+  "name": "MikuMod",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/miku_mod/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-datagen": [
+      "me.projectdevotion.miku_mod.client.Miku_modDataGenerator"
+    ],
+    "client": [
+      "me.projectdevotion.miku_mod.client.Miku_modClient"
+    ],
+    "main": [
+      "me.projectdevotion.miku_mod.Miku_mod"
+    ]
+  },
+  "mixins": [
+    "miku_mod.mixins.json",
+    {
+      "config": "miku_mod.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
